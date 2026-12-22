@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utilidades de cálculo, astronomía, música y arquitectura</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E">
+    <meta name="description" content="Programas de cálculo de estructuras metálicas, aplicación de astronomía, música y apuntes de arquitectura.">
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        /* Separación entre secciones (sustituye a los <br> y a los style="margin-top"
+           que había en el HTML). Puedes moverlo a css/estilos.css */
+        main > section + section { margin-top: 28px; }
+    </style>
+</head>
+
+<body>
+<main>
+
+    <!-- UTILIDADES -->
+    <section aria-labelledby="t-util">
+        <div id="t-util" class="cabecera color-util" role="heading" aria-level="2">
+            UTILIDADES EN CÁLCULO DE ESTRUCTURAS
+        </div>
+
+        <div class="zona-menu color-util">
+            <nav class="menu color-util" aria-label="Utilidades en cálculo de estructuras">
+                <!-- TODO: copia cada programa a estas carpetas (o cambia la ruta) -->
+                <a href="cerchaskn"
+                    data-imagen="images/cerchas-kn.jpg"
+                    data-texto="Comprobación de nudos de cerchas tipo K o N formadas por perfiles tubulares huecos (CHS, SHS y RHS) según el Código Estructural.">
+                    CERCHAS TIPO K ó N
+                </a>
+                <a class="boton-no-disponible" aria-disabled="true" tabindex="0"
+                    data-imagen="images/construccion.jpg"
+                    data-texto="Comprobación de nudos para cerchas tipo T, Y y X formadas por perfiles tubulares huecos (CHS, SHS y RHS) según el Código Estructural. Programa actualmente EN DESARROLLO.">
+                    CERCHAS TIPO T, Y ó X
+                </a>
+                <a href="/refuerzos"
+                    data-imagen="images/refuerzos.jpg"
+                    data-texto="Dimensionamiento y comprobación de refuerzos de vigas metálicas existentes (incluso vigas antiguas). Refuerzos con platabanda, perfil en L o medio perfil.">
+                    REFUERZOS VIGAS METÁLICAS
+                </a>
+                <a class="boton-no-disponible" aria-disabled="true" tabindex="0"
+                    data-imagen="images/vigas-armadas.jpg"
+                    data-texto="Programa de cálculo de características geométricas de vigas armadas metálicas. Programa actualmente EN DESARROLLO.">
+                    VIGAS ARMADAS
+                </a>
+            </nav>
+
+            <div class="preview-panel" aria-live="polite">
+                <div class="preview-imagen"></div>
+                <div class="preview-texto"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASTRONOMIA -->
+    <section aria-labelledby="t-astro">
+        <div id="t-astro" class="cabecera color-astro" role="heading" aria-level="2">
+            ASTRONOMIA
+        </div>
+
+        <div class="zona-menu color-astro">
+            <nav class="menu color-astro" aria-label="Astronomía">
+                <!-- cambiar RUTA -->
+                <a href="/astronomia"
+                    data-imagen="images/astronomia.jpg"
+                    data-texto="Aplicación para el cálculo de la posición del sol, luna, planetas y estrellas. Fases de la luna y órbitas de planetas. Eclipses de luna y de sol con su trayectoria en 2D y 3D.">
+                    APLICACION DE ASTRONOMIA
+                </a>
+
+                <a href="astronomia/astronomia.html"
+                    data-imagen="astronomia/images/astronomia.jpg"
+                    data-texto="Cuaderno personal de Astronomia.">
+                    CUADERNO DE ASTRONOMIA
+                </a>
+
+            </nav>
+
+
+
+
+
+
+
+
+            <div class="preview-panel" aria-live="polite">
+                <div class="preview-imagen"></div>
+                <div class="preview-texto"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MUSICA -->
+    <section aria-labelledby="t-musica">
+        <div id="t-musica" class="cabecera color-musica" role="heading" aria-level="2">
+            MUSICA
+        </div>
+
+        <div class="zona-menu color-musica">
+            <nav class="menu color-musica" aria-label="Música">
+                <a href="musica/musicamoderna.html"
+                    data-imagen="musica/images/musicamoderna.jpg"
+                    data-texto="Mi música moderna">
+                    MODERNA
+                </a>
+                <a href="musica/musicaclasica.html"
+                    data-imagen="musica/images/musicaclasica.jpg"
+                    data-texto="Mi música clásica">
+                    CLASICA
+                </a>
+            </nav>
+
+            <div class="preview-panel" aria-live="polite">
+                <div class="preview-imagen"></div>
+                <div class="preview-texto"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARQUITECTURA -->
+    <section aria-labelledby="t-arqui">
+        <div id="t-arqui" class="cabecera color-arqui" role="heading" aria-level="2">
+            ARQUITECTURA
+        </div>
+
+        <div class="zona-menu color-arqui">
+            <nav class="menu color-arqui" aria-label="Arquitectura">
+                <a href="arquitectura/arquitectos.html"
+                    data-imagen="arquitectura/images/arquitectos.jpg"
+                    data-texto="Grandes arquitectos: Wright, Mies, Aalto, Kahn, Siza, Carvajal, Campo Baeza ...">
+                    GRANDES ARQUITECTOS
+                </a>
+                <a href="arquitectura/arquitectura.html"
+                    data-imagen="arquitectura/images/arquitectura.jpg"
+                    data-texto="Cosas de arquitectura">
+                    APUNTES DE ARQUITECTURA
+                </a>
+            </nav>
+
+            <div class="preview-panel" aria-live="polite">
+                <div class="preview-imagen"></div>
+                <div class="preview-texto"></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    document.querySelectorAll(".zona-menu").forEach(zona => {
+        const panel = zona.querySelector(".preview-panel");
+        const contenedorImg = zona.querySelector(".preview-imagen");
+        const texto = zona.querySelector(".preview-texto");
+
+        // Un único <img> por zona, reutilizado (sin recrear el DOM en cada hover)
+        const img = document.createElement("img");
+        img.alt = "";
+        img.decoding = "async";
+        contenedorImg.appendChild(img);
+
+        function mostrar(boton) {
+            const src = boton.dataset.imagen;
+            if (src && img.getAttribute("src") !== src) img.src = src;
+            // textContent en lugar de innerHTML: más seguro y sin interpretar HTML
+            texto.textContent = (boton.dataset.texto || "").trim();
+            panel.classList.add("visible");
+        }
+
+        function ocultar() {
+            panel.classList.remove("visible");
+        }
+
+        zona.querySelectorAll(".menu a").forEach(boton => {
+            boton.addEventListener("mouseenter", () => mostrar(boton));
+            boton.addEventListener("mouseleave", ocultar);
+            // Accesible con teclado (Tab)
+            boton.addEventListener("focus", () => mostrar(boton));
+            boton.addEventListener("blur", ocultar);
+            // En pantallas táctiles no hay hover: el toque muestra la vista previa
+            boton.addEventListener("touchstart", () => mostrar(boton), { passive: true });
+        });
+
+        // Los botones "no disponibles" no hacen nada al pulsarlos
+        zona.querySelectorAll("a[aria-disabled='true']").forEach(boton => {
+            boton.addEventListener("click", e => e.preventDefault());
+        });
+    });
+</script>
+
+</body>
+
+</html>

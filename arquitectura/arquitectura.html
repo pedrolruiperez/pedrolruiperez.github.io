@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    
+</head>
+
+<body class="body-paginas">
+
+    <!-- Cabecera -->
+    <div class="cabecera color-arqui">
+        APUNTES DE ARQUITECTURA
+    </div>
+
+    <!-- Contenedor inferior -->
+    <div class="cuerpo">
+
+        <!-- Cuadro lateral (20%) -->
+        <aside class="cuadro-lateral color-arqui">
+            <!-- target="pantalla-derecha" abre el enlace en el cuadro de al lado -->
+            <ul class="menu-enlaces">
+                <li class="grupo">APUNTES DE ARQUITECTURA</li>
+                <li><a href="muro.html" target="pantalla-derecha">El muro en la arquitectura</a></li>
+                <li><a href="arquimusica.html" target="pantalla-derecha">Música y arquitectura</a></li>
+
+            </ul>
+        </aside>
+
+        <!-- Cuadro principal (80%) -->
+        <main class="cuadro-principal"
+            style="background: #FAFAFA url('images/arquitectura.jpg') center / contain no-repeat;">
+            <!-- Mientras el iframe está vacío se ve la imagen de fondo del cuadro; al abrir una página, ésta la tapa -->
+            <iframe name="pantalla-derecha" class="visor-integrado" title="Contenido de arquitectura"></iframe>
+        </main>
+
+    </div>
+
+    <script src="../scripts/visor.js"></script>
+</body>
+
+</html>

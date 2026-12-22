@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compositor</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/compositores.css">
+</head>
+
+<body class="body-compositor color-musica">
+
+    <div class="compositor">
+
+        <!-- MITAD IZQUIERDA: obras (fondo de partituras) -->
+        <div class="mitad mitad-obras">
+            <div class="caja" id="caja-obras"></div>
+        </div>
+
+        <!-- MITAD DERECHA: links (fondo con el retrato del compositor) -->
+        <div class="mitad mitad-links">
+            <div class="caja" id="caja-links"></div>
+        </div>
+
+    </div>
+
+    <script src="../scripts/compositores.js"></script>
+    <script>
+        // Se llama como compositores.html?c=bach
+        const clave = new URLSearchParams(location.search).get("c");
+        const datos = COMPOSITORES[clave];
+
+        const cajaObras = document.getElementById("caja-obras");
+        const cajaLinks = document.getElementById("caja-links");
+
+        if (!datos) {
+            cajaObras.textContent = "Compositor no encontrado.";
+        } else {
+            document.title = datos.nombre;
+
+            // Imágenes de fondo de cada mitad
+            document.querySelector(".mitad-obras").style.backgroundImage =
+                'url("' + (datos.partitura || IMAGEN_PARTITURAS) + '")';
+            document.querySelector(".mitad-links").style.backgroundImage =
+                'url("' + datos.imagen + '")';
+
+            // Se construye con DOM (textContent), sin concatenar HTML
+            function lista(titulo, items) {
+                const h1 = document.createElement("h1");
+                h1.textContent = titulo;
+                const ul = document.createElement("ul");
+                items.forEach(it => {
+                    const li = document.createElement("li");
+                    const texto = typeof it === "string" ? it : (it.titulo || it.texto);
+                    if (typeof it === "string") {
+                        li.textContent = texto;
+                    } else {
+                        const a = document.createElement("a");
+                        a.href = it.url;
+                        a.target = "_blank";
+                        a.rel = "noopener noreferrer";
+                        a.textContent = texto;
+                        li.appendChild(a);
+                    }
+                    ul.appendChild(li);
+                });
+                return [h1, ul];
+            }
+
+            // Izquierda: obras
+            cajaObras.replaceChildren(...lista(datos.nombre, datos.obras));
+
+            // Derecha: links
+            cajaLinks.replaceChildren(...lista("Links", datos.links));
+        }
+    </script>
+
+</body>
+
+</html>

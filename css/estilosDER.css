@@ -1,0 +1,257 @@
+:root {
+    --FondoCab: #110452;
+    --FondoMenu: #5e5ea0;
+}
+
+.colores1 {
+    --FondoCab: #110452;
+    --FondoMenu: #5e5ea0;
+}
+
+.colores2 {
+    --FondoCab: rgb(169, 4, 106);
+    --FondoMenu: rgba(169, 4, 106, 0.667);
+}
+
+.colores3 {
+    --FondoCab: rgb(40, 82, 22);
+    --FondoMenu: rgba(40, 82, 22, 0.718);
+}
+
+body {
+    font-family: Kabel, Dubai, Arial, sans-serif;
+    margin: 5px;
+    background-color: #FAFAFA;
+}
+
+
+.cabecera {
+    background-color: var(--FondoCab);
+    color: #f4f4f4;
+    padding: 6px;
+    border-radius: 8px;
+    font-size: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+
+/* ZONA IMAGEN + MENU */
+.zona-menu {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+    /* justify-content: flex-start si el menu es a la DERECHA y justify-content: flex-end a la DERECHA*/
+    gap: 15px;
+    align-items: flex-start;
+}
+
+/* PANEL COMPLETO */
+.preview-panel {
+    width: 600px;
+    opacity: 0;
+    /* translateX(100vw) si el menu es a la IZQUIERDA y translateX(-100vw) a la DERECHA*/
+    transform: translateX(-100vw) scale(0.1);
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+.preview-panel.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* IMAGEN */
+.preview-imagen {
+    width: 100%;
+    height: 270px;
+    background-color: #FAFAFA;
+
+    border: 1px solid var(--FondoMenu);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    padding-top: 3px;
+    padding-left: 3px;
+    padding-right: 3px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* IMAGEN CARGADA */
+.preview-imagen img {
+    max-width: 100%;
+    max-height: 258px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+/* TEXTO EXPLICATIVO */
+.preview-texto {
+    width: 100%;
+    min-height: 70px;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: #FAFAFA;
+
+    border-top: 0.5px solid var(--FondoMenu);
+    border-left: 1px solid var(--FondoMenu);
+    border-right: 1px solid var(--FondoMenu);
+    border-bottom: 1px solid var(--FondoMenu);
+    border-radius: 0 0 8px 8px;
+    font-size: 12px;
+    font-family: Kabel, Dubai, Arial, sans-serif;
+    font-weight: bold;
+    text-align: justify;
+    line-height: 1.5;
+    color: var(--FondoCab);
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+    /* flex-start si el menu es a la IZQUIERDA y flex-end a la DERECHA*/
+}
+
+/* BOTONES */
+.menu a {
+    width: 300px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #FAFAFA;
+    background-color: var(--FondoMenu);
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+
+/* EFECTO HOVER */
+
+.menu a:hover {
+    background-color: var(--FondoCab);
+    font-size: 17px;
+}
+
+
+/* PROGRAMAS NO DISPONIBLES */
+.boton-no-disponible {
+    color: rgb(68, 65, 68) !important;
+}
+
+
+.cuerpo {
+    font-family: Kabel, Dubai, Arial, sans-serif;
+    margin: 10px 0 0 0;
+    background-color: #FAFAFA;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* .body-musica {
+    margin: 0;
+    height: 100vh;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    position: relative;
+} */
+
+.body-musica {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 10px);
+    overflow: hidden;
+}
+
+
+/* 2. Cuadro izquierdo (20%) */
+.cuadro-lateral {
+    flex: 0 0 20%;
+    background-color: #FAFAFA;
+    border-right: 1px solid var(--FondoCab);
+    overflow-y: auto;  /* scroll solo dentro del menú */
+    scrollbar-width: thin;  /* opcional: barra más fina */
+}
+
+/* Estilos del menú */
+.menu-enlaces {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.menu-enlaces li {
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-size: 15px;
+
+}
+
+.menu-enlaces a {
+    margin-left: 20px;
+    color: var(--FondoMenu);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.menu-enlaces a:hover {
+    text-decoration: underline;
+}
+
+/* 3. Cuadro derecho (80%) - CONFIGURADO PARA PARECER UNA SOLA PIEZA */
+.cuadro-principal {
+    flex: 0 0 80%;
+    background-color: #FAFAFA;
+    min-height: 0;
+    margin: 5px;
+}
+
+/* Estilo del iframe invisible por dentro */
+.visor-integrado {
+    width: 100%;
+    height: 100%;
+    border: none;
+
+    /* Quitamos el borde interno del iframe para que no se note */
+    display: block;
+}
+
+
+
+.fondo.musicas {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+}

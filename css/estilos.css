@@ -1,0 +1,377 @@
+/* Reset general (primero, para que no pise a nada) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root,
+.color-musica {
+    --fondo-blanco: #FAFAFA;
+    /* --fondo-cab: #110452;  */
+    /* --fondo-menu: #5e5ea0;  */
+
+    --fondo-cab: rgb(18 1 104);
+    --fondo-menu: rgba(18, 1, 104, 0.70);
+}
+
+.color-arqui {
+    --fondo-blanco: #FAFAFA;
+    /* --fondo-cab: rgb(169, 4, 106); */
+    /* --fondo-menu: rgba(169, 4, 106, 0.70); */
+
+    --fondo-cab: rgb(141, 2, 88);
+    --fondo-menu: rgba(141, 2, 88, 0.70);
+}
+
+.color-astro {
+    --fondo-blanco: #FAFAFA;
+    --fondo-cab: rgb(33, 99, 5);
+    --fondo-menu: rgba(33, 99, 5, 0.705);
+}
+
+.color-util {
+    --fondo-blanco: #fafafa;
+    --fondo-cab:  #b84023;
+    --fondo-menu:  #b84123c4;
+}
+
+
+
+
+body {
+    font-family: Kabel, Dubai, Arial, sans-serif;
+    margin: 5px;
+    background-color: var(--fondo-blanco);
+    /* NUEVO: evita la barra horizontal por el panel flotante fuera de pantalla */
+    overflow-x: hidden;
+}
+
+.cabecera {
+    background-color: var(--fondo-cab);
+    color: #f4f4f4;
+    padding: 6px;
+    border-radius: 8px;
+    font-size: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ZONA IMAGEN + MENU */
+.zona-menu {
+    position: relative;          /* NUEVO: referencia para el panel flotante */
+    margin-top: 15px;
+    display: flex;
+    /* flex-start si el menú está a la IZQUIERDA, flex-end a la DERECHA */
+    justify-content: flex-start;
+    gap: 15px;
+    align-items: flex-start;
+    /* overflow-x: hidden;  <- QUITADO: recortaría el panel flotante.
+       Ahora lo controla el body */
+}
+
+/* PANEL COMPLETO (flotante) */
+.preview-panel {
+    position: absolute;          /* NUEVO: fuera del flujo, no ocupa altura */
+    top: 0;                      /* alineado con el primer botón */
+    left: 315px;                 /* ancho del botón (300px) + gap (15px) */
+    z-index: 10;
+    pointer-events: none;        /* no interfiere con el ratón */
+    width: 600px;
+    max-width: calc(100% - 315px);
+    opacity: 0;
+    /* translateX(100vw) si el menú está a la IZQUIERDA, translateX(-100vw) a la DERECHA */
+    transform: translateX(100vw) scale(0.1);
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+.preview-panel.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* IMAGEN */
+.preview-imagen {
+    width: 100%;
+    height: 270px;
+    background-color: var(--fondo-blanco);
+    border: 1px solid var(--fondo-menu);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 3px 3px 0 3px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.preview-imagen img {
+    max-width: 100%;
+    max-height: 258px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+/* TEXTO EXPLICATIVO */
+.preview-texto {
+    width: 100%;
+    min-height: 70px;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: var(--fondo-blanco);
+    border-top: 0.5px solid var(--fondo-menu);
+    border-left: 1px solid var(--fondo-menu);
+    border-right: 1px solid var(--fondo-menu);
+    border-bottom: 1px solid var(--fondo-menu);
+    border-radius: 0 0 8px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: justify;
+    line-height: 1.5;
+    color: var(--fondo-cab);
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* flex-start si el menú está a la IZQUIERDA, flex-end a la DERECHA */
+    align-items: flex-start;
+}
+
+/* BOTONES */
+.menu a {
+    width: 300px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--fondo-blanco);
+    background-color: var(--fondo-menu);
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+    background-color: var(--fondo-cab);
+    font-size: 17px;
+}
+
+/* PROGRAMAS NO DISPONIBLES */
+.boton-no-disponible {
+    opacity: 0.45;
+    color: rgb(245, 245, 248) !important;
+    cursor: not-allowed;
+}
+
+/* PÁGINA DE MÚSICA */
+.cuerpo {
+    margin: 10px 0 0 0;
+    background-color: var(--fondo-blanco);
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+}
+
+.body-paginas {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 10px);
+    overflow: hidden;
+}
+
+/* Cuadro izquierdo (20%) */
+.cuadro-lateral {
+    flex: 0 0 20%;
+    background-color: var(--fondo-blanco);
+    border-right: 1px solid var(--fondo-cab);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.menu-enlaces {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.menu-enlaces li {
+    margin-bottom: 5px;
+    margin-left: 5px;
+    color: var(--fondo-cab);
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* Título de cada grupo musical */
+.menu-enlaces li.grupo {
+    margin-top: 20px;
+}
+
+.menu-enlaces li.grupo:first-child {
+    margin-top: 0;
+}
+
+.menu-enlaces a {
+    margin-left: 20px;
+    color: var(--fondo-menu);
+    font-weight: bold;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.menu-enlaces a:hover {
+    color: var(--fondo-cab);
+    text-decoration: underline;
+}
+
+/* Cuadro derecho (80%) */
+.cuadro-principal {
+    flex: 0 0 calc(80% - 10px);
+    background-color: var(--fondo-blanco);
+    min-height: 0;
+    margin: 5px;
+}
+
+.visor-integrado {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* Páginas que solo muestran una imagen de fondo (dylan, waterboys) */
+.body-imagen {
+    margin: 0;
+    width: 100%;
+    height: 100vh;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+}
+
+/* Página de links de cantantes y grupos */
+.body-links {
+    margin: 0;
+    min-height: 100vh;
+    padding-top: 50px;
+    font-family: Kabel, Dubai, Arial, sans-serif;
+}
+
+.body-links h1 {
+    margin: 0 0 15px 25px;
+    color: var(--fondo-blanco);
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.body-links a {
+    margin: 5px 0 10px 50px;
+    color: var(--fondo-blanco);
+    font-size: 15px;
+    display: block;
+}
+
+.body-links p {
+    margin: 5px 0 1px 50px;
+    color: var(--fondo-blanco);
+    font-size: 15px;
+    display: block;
+}
+
+
+
+/* Móvil */
+@media (max-width: 700px) {
+    .zona-menu {
+        flex-direction: column;
+    }
+
+    .menu,
+    .menu a {
+        width: 100%;
+    }
+
+    /* En móvil no hay sitio al lado: el panel vuelve al flujo, debajo del menú */
+    .preview-panel {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+        display: none;
+    }
+
+    .preview-panel.visible {
+        display: block;
+    }
+}
+
+
+/* ====== AÑADIDOS (revisión) ====== */
+
+/* Separador dentro de un menú de enlaces (en lugar de <br> dentro de <ul>) */
+.menu-enlaces li.separador {
+    height: 15px;
+    margin: 0;
+}
+
+/* Altura real de la ventana en móviles (la barra del navegador no la recorta) */
+.body-paginas {
+    height: calc(100dvh - 10px);
+}
+
+/* Foco visible con teclado en los menús laterales */
+.menu-enlaces a:focus-visible {
+    color: var(--fondo-cab);
+    text-decoration: underline;
+}
+
+/* Respeta a quien tiene desactivadas las animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+
+    .preview-panel,
+    .menu a {
+        transition: none;
+    }
+}
+
+/* Móvil: menú arriba y contenido debajo (antes el menú quedaba en 20% de ancho) */
+@media (max-width: 700px) {
+    .body-paginas {
+        height: auto;
+        min-height: 100dvh;
+        overflow: auto;
+    }
+
+    .cuerpo {
+        flex-direction: column;
+        overflow-x: visible;
+    }
+
+    .cuadro-lateral {
+        flex: 0 0 auto;
+        max-height: 35vh;
+        border-right: none;
+        border-bottom: 1px solid var(--fondo-cab);
+    }
+
+    .cuadro-principal {
+        flex: 1 1 auto;
+        height: 70vh;
+        margin: 5px 0;
+    }
+}

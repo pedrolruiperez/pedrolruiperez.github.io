@@ -1,0 +1,125 @@
+/* Páginas de compositores (música clásica): mitad izquierda = obras, mitad derecha = links */
+
+/* Enlaces de los compositores en el menú izquierdo de musicaclasica.html */
+.menu-enlaces li.grupo a {
+    margin-left: 0;
+    color: var(--fondo-cab);
+    font-size: 15px;
+}
+
+.menu-enlaces li.grupo a:hover {
+    color: var(--fondo-menu);
+}
+
+/* Página del compositor */
+.body-compositor {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.compositor {
+    display: flex;
+    height: 100vh;
+}
+
+/* Cada mitad lleva su propia imagen de fondo (se pone desde compositores.html) */
+.mitad {
+    width: 50%;
+    height: 100%;
+    padding: 0;
+    display: flex;
+    background-color: var(--fondo-blanco);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.mitad-obras {
+    background-position: left center;      /* partituras hacia la izquierda */
+}
+
+.mitad-links {
+    background-position: center top;       /* retrato del compositor */
+    border-left: 1px solid var(--fondo-menu);
+}
+
+/* Caja translúcida que ocupa toda la mitad. El último número de rgba (0.80)
+   controla cuánta imagen se ve: más bajo = se ve más imagen */
+.caja {
+    flex: 1;
+    padding: 20px;
+    background: rgba(250, 250, 250, 0.80);
+    overflow-y: auto;
+    color: var(--fondo-cab);
+    font-family: Kabel, Dubai, Arial, sans-serif;
+    font-weight: bold;
+    font-size: 13px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--fondo-menu) transparent;
+}
+
+.caja::-webkit-scrollbar {
+    width: 5px;
+}
+
+.caja::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.caja::-webkit-scrollbar-thumb {
+    background-color: var(--fondo-menu);
+    border-radius: 3px;
+}
+
+.caja h1 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.caja ul {
+    list-style-type: disc;
+    margin-left: 20px;
+    padding-left: 5px;
+}
+
+.caja li::marker {
+    color: var(--fondo-menu);
+}
+
+.caja li {
+    margin-bottom: 10px;
+}
+
+.caja a {
+    color: var(--fondo-menu);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.caja a:hover {
+    color: var(--fondo-cab);
+    text-decoration: underline;
+}
+
+/* Móvil: una mitad encima de la otra */
+@media (max-width: 700px) {
+    .body-compositor {
+        height: auto;
+        overflow: auto;
+    }
+
+    .compositor {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .mitad {
+        width: 100%;
+        height: auto;
+        min-height: 60vh;
+    }
+
+    .mitad-links {
+        border-left: none;
+    }
+}

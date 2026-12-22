@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Música clásica</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/compositores.css">
+</head>
+
+<body class="body-paginas">
+
+    <!-- Cabecera -->
+    <div class="cabecera color-musica">
+        MÚSICA CLASICA
+    </div>
+
+    <!-- Contenedor inferior -->
+    <div class="cuerpo">
+
+        <!-- Cuadro lateral (20%) -->
+        <aside class="cuadro-lateral color-musica">
+            <!-- target="pantalla-derecha" abre el enlace en el cuadro de al lado -->
+            <ul class="menu-enlaces">
+                <li class="grupo"><a href="compositores.html?c=vivaldi" target="pantalla-derecha">ANTONIO VIVALDI</a>
+                </li>
+                <li class="grupo"><a href="compositores.html?c=haendel" target="pantalla-derecha">GEORG FRIEDRICH
+                        HÄNDEL</a></li>
+                <li class="grupo"><a href="compositores.html?c=bach" target="pantalla-derecha">JOHANN SEBASTIAN BACH</a>
+                </li>
+                <li class="grupo"><a href="compositores.html?c=haydn" target="pantalla-derecha">JOSEPH HAYDN</a></li>
+                <li class="grupo"><a href="compositores.html?c=mozart" target="pantalla-derecha">WOLFGANG AMADEUS
+                        MOZART</a></li>
+                <li class="grupo"><a href="compositores.html?c=beethoven" target="pantalla-derecha">LUDWIG VAN
+                        BEETHOVEN</a></li>
+                <li class="grupo"><a href="compositores.html?c=schubert" target="pantalla-derecha">FRANZ SCHUBERT</a>
+                </li>
+                <li class="grupo"><a href="compositores.html?c=wagner" target="pantalla-derecha">RICHARD WAGNER</a></li>
+                <li class="grupo"><a href="compositores.html?c=brahms" target="pantalla-derecha">JOHANNES BRAHMS</a>
+                </li>
+                <li class="grupo"><a href="compositores.html?c=tchaikovsky" target="pantalla-derecha">PIOTR ILICH
+                        TCHAIKOVSKY</a></li>
+
+                <li class="grupo"
+                    style="border-top: 1px solid var(--FondoMenu); padding-top: 15px; margin-right: 10px;">APUNTES
+                    MUSICALES</li>
+                <li><a href="musica-alemana.html" target="pantalla-derecha">¿Es la música alemana?</a></li>
+
+
+            </ul>
+        </aside>
+
+        <!-- Cuadro principal (80%) -->
+        <main class="cuadro-principal"
+            style="background: var(--fondo-blanco) url('images/musicaclasica.jpg') center / cover no-repeat;">
+            <!-- Mientras el iframe está vacío se ve la imagen de fondo del cuadro; al abrir una página, ésta la tapa -->
+            <iframe name="pantalla-derecha" class="visor-integrado" title="Contenido de música clásica"></iframe>
+        </main>
+
+    </div>
+
+</body>
+
+</html>
