@@ -1,0 +1,232 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* .fondo-omd {
+    background-image: url("../musica/images/omd.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Fondo anclado a la ventana: se ve idéntico en omd-disco y omd-links 
+    background-attachment: fixed;
+}
+ */
+
+ 
+.contenedor {
+    display: flex;
+    height: 100vh;
+}
+
+.panel-albumes {
+    width: 72%;
+    padding: 15px;
+    overflow-y: auto;
+    background: rgba(250, 250, 250, 0.80);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.panel-canciones {
+    width: 28%;
+    padding: 20px;
+    background: rgba(250, 250, 250, 0.80);
+    border-left: 1px solid var(--fondo-menu);
+    font-family: Kabel, Dubai, Arial, sans-serif;
+    font-weight: bold;
+    font-size: 13px;
+    overflow-y: auto;
+    color: var(--fondo-cab);
+}
+
+.panel-canciones h2 {
+    margin-bottom: 10px;
+}
+
+.panel-canciones p {
+    margin-bottom: 25px;
+    font-size: 12px;
+}
+
+.panel-canciones li {
+    margin-bottom: 5px;
+}
+
+.panel-canciones ul {
+    list-style-type: none;
+    margin-left: 30px;
+    padding-left: 0;
+}
+
+/* wrap: si la ventana es estrecha, las portadas pasan a la línea siguiente */
+.fila-albumes {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.fila-separada {
+    margin-top: 25px;
+}
+
+.album {
+    width: 130px;
+    text-align: center;
+}
+
+.anio {
+    font-family: Kabel, Dubai, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.portada {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 0 3px var(--fondo-menu);
+}
+
+.portada:hover {
+    transform: scale(1.10);
+    box-shadow: 0 0 6px var(--fondo-menu);
+}
+
+.titulo {
+    font-family: Kabel, Dubai, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.panel-canciones h2 a {
+    color: var(--fondo-cab);
+    text-decoration: none;
+}
+
+.panel-canciones h2 a:hover {
+    color: var(--fondo-menu);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.modal-pdf {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.modal-contenido {
+    position: relative;
+    width: 90%;
+    height: 90%;
+    margin: 2% auto;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#visorPDF {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #929191;
+    z-index: 100000;
+}
+
+.cerrar:hover {
+    color: rgb(107, 11, 11);
+}
+
+/* Títulos de canción con enlace a la letra */
+.panel-canciones li a {
+    color: var(--fondo-menu);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.panel-canciones li a:hover {
+    color: var(--fondo-cab);
+    text-decoration: underline;
+}
+
+
+/* Barra de desplazamiento fina en los paneles de álbumes y de canciones */
+.panel-albumes,
+.panel-canciones {
+    scrollbar-width: thin;
+    scrollbar-color: var(--fondo-menu) transparent;
+}
+
+.panel-albumes::-webkit-scrollbar,
+.panel-canciones::-webkit-scrollbar {
+    width: 5px;
+}
+
+.panel-albumes::-webkit-scrollbar-track,
+.panel-canciones::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.panel-albumes::-webkit-scrollbar-thumb,
+.panel-canciones::-webkit-scrollbar-thumb {
+    background-color: var(--fondo-menu);
+    border-radius: 3px;
+}
+
+
+/* ====== AÑADIDOS (revisión) ====== */
+
+/* El botón de cerrar es ahora un <button>: se le quita el aspecto por defecto */
+.cerrar {
+    background: none;
+    border: none;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Foco visible al navegar con teclado */
+.portada:focus-visible,
+.cerrar:focus-visible {
+    outline: 2px solid var(--fondo-cab);
+    outline-offset: 2px;
+}
+
+/* Móvil: portadas arriba y lista de canciones debajo */
+@media (max-width: 700px) {
+    .contenedor {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .panel-albumes,
+    .panel-canciones {
+        width: 100%;
+        overflow-y: visible;
+    }
+
+    .panel-canciones {
+        border-left: none;
+        border-top: 1px solid var(--fondo-menu);
+    }
+}

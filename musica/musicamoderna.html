@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Música moderna</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/compositores.css">
+</head>
+
+<body class="body-paginas">
+
+    <!-- Cabecera -->
+    <div class="cabecera color-musica">
+        MÚSICA MODERNA
+    </div>
+
+    <!-- Contenedor inferior -->
+    <div class="cuerpo">
+
+        <!-- Cuadro lateral (20%) -->
+        <aside class="cuadro-lateral color-musica">
+            <!-- target="pantalla-derecha" abre el enlace en el cuadro de al lado -->
+            <ul class="menu-enlaces">
+
+                <li class="grupo">BOB DYLAN</li>
+                <li><a href="dylan-disco.html" target="pantalla-derecha">Discografía</a></li>
+                <li><a href="dylan-links.html" target="pantalla-derecha">Links</a></li>
+
+                <li class="grupo">THE WATERBOYS</li>
+                <li><a href="waterboys-disco.html" target="pantalla-derecha">Discografía</a></li>
+                <li><a href="waterboys-links.html" target="pantalla-derecha">Links</a></li>
+
+                <li class="grupo">ORCHESTRAL MANOEUVRES IN THE DARK</li>
+                <li><a href="omd-disco.html" target="pantalla-derecha">Discografía</a></li>
+                <li><a href="omd-links.html" target="pantalla-derecha">Links</a></li>
+
+                <li class="grupo">CAT STEVENS</li>
+                <li><a href="stevens-disco.html" target="pantalla-derecha">Discografía</a></li>
+                <li><a href="stevens-links.html" target="pantalla-derecha">Links</a></li>
+
+                <li class="grupo"
+                    style="border-top: 1px solid var(--FondoMenu); padding-top: 15px; margin-right: 10px;">APUNTES
+                    MUSICALES</li>
+                <li><a href="saxofon.html" target="pantalla-derecha">Cuando el saxo es el verdadero protagonista</a>
+                </li>
+                <li><a href="totalcontrol.html" target="pantalla-derecha"><em>Total control</em> de The Motels</a></li>
+                <li><a href="covers.html" target="pantalla-derecha">Covers de Dylan por The Waterboys</a>
+                <li><a href="beverly.html" target="pantalla-derecha"><em>Beverly Penn</em> de The Waterboys</a></li>
+                <li><a href="drunken.html" target="pantalla-derecha"><em>Drunken Head Blues</em> de The Waterboys</a>
+                </li>
+
+            </ul>
+        </aside>
+
+        <!-- Cuadro principal (80%) -->
+        <main class="cuadro-principal"
+            style="background: var(--fondo-blanco) url('images/musicamoderna.jpg') center / cover no-repeat;">
+
+            <!-- Mientras el iframe está vacío se ve la imagen de fondo del cuadro; al abrir una página, ésta la tapa -->
+            <iframe name="pantalla-derecha" class="visor-integrado" title="Contenido de música"></iframe>
+        </main>
+
+    </div>
+
+        <script src="../scripts/visor.js"></script>
+</body>
+
+</html>
